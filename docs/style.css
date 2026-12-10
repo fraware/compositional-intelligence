@@ -2610,3 +2610,27 @@ a:focus-visible,summary:focus-visible { outline:2px solid var(--link); outline-o
     display:none;
   }
 }
+
+/* Screen editorial typography and reading measure. Print retains its
+   established manuscript layout; scientific blocks keep their own geometry. */
+@media screen {
+  :root { --serif: Georgia, "Bitstream Charter", "Liberation Serif", serif; --display: var(--serif); }
+  body { font-size:20px; line-height:1.65; }
+  .container { width:min(100% - 64px, 1060px); }
+  .site-header .container, .site-footer .container,
+  main.container:has(> .hero) { width:min(100% - 64px, 1200px); }
+  .hero h1, .article-header h1 { font-weight:700; letter-spacing:-.035em; }
+  .hero h1 { max-width:100%; }
+  .article-header h1 { text-wrap:balance; }
+  .intro { max-width:1000px; }
+  .series-desc { max-width:1000px; font-size:18px; }
+  .article-content > :is(p, ul, ol, blockquote) { max-width:min(100%, 1000px); }
+  /* Preserve the validated table scroll thresholds while widening the text. */
+  .article-content .table-scroll { max-width:900px; }
+  .section-title, .series-name, .article-content h2, .article-content h3 { font-weight:600; }
+}
+@media screen and (max-width:650px) {
+  body { font-size:19px; line-height:1.65; }
+  .container, .site-header .container, .site-footer .container,
+  main.container:has(> .hero) { width:calc(100% - 40px); }
+}
