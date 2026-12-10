@@ -100,13 +100,16 @@ def main() -> int:
                                     prose: getComputedStyle(document.body).fontFamily,
                                     background: getComputedStyle(document.body).backgroundColor,
                                     mainWidth: document.querySelector("main").getBoundingClientRect().width,
-                                    bodySize: parseFloat(getComputedStyle(document.body).fontSize)
+                                    bodySize: parseFloat(getComputedStyle(document.body).fontSize),
+                                    paragraphWidth: document.querySelector(".article-content > p:not([class]), .intro > p")?.getBoundingClientRect().width ?? null
                                 })""")
                                 if (not typography["display"].startswith("Georgia,") or
                                     not typography["prose"].startswith("Georgia,") or
                                     typography["background"] != "rgb(250, 249, 246)" or
                                     typography["bodySize"] != (19 if width <= 650 else 20) or
-                                    abs(typography["mainWidth"] - min(width - (40 if width <= 650 else 64), 1120 if rel == "index.html" else 900)) > 1):
+                                    abs(typography["mainWidth"] - min(width - (40 if width <= 650 else 64), 1200 if rel == "index.html" else 1060)) > 1 or
+                                    (typography["paragraphWidth"] is not None and
+                                     abs(typography["paragraphWidth"] - min(typography["mainWidth"], 1000)) > 1)):
                                     failures.append(f"{width}px {rel}: editorial typography regression")
                             if rel.startswith("essays/"):
                                 if page.locator(".article-header .byline").count():
@@ -147,7 +150,7 @@ def main() -> int:
                                     not identity["skipValid"] or
                                     not identity["headingInBounds"] or
                                     not identity["headingFont"].startswith("Georgia,") or
-                                    abs(identity["articleWidth"] - min(width - (40 if width <= 650 else 64), 900)) > 1):
+                                    abs(identity["articleWidth"] - min(width - (40 if width <= 650 else 64), 1060)) > 1):
                                     failures.append(
                                         f"{width}px {rel}: inconsistent publication identity or navigation {identity}"
                                     )
